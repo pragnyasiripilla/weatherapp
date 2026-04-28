@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#74ebd5,#9face6);
+}
+
+.container{
+    background:white;
+    padding:30px;
+    width:350px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#4facfe;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#007bff;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:#f1f1f1;
+    border-radius:10px;
+    display:none;
+}
+
+.temp{
+    font-size:32px;
+    font-weight:bold;
+    color:#333;
+}
+
+.desc{
+    color:#666;
+    margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Weather App</h1>
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="checkWeather()">Search</button>
+
+    <div class="result" id="result">
+        <h2 id="cityName"></h2>
+        <div class="temp" id="temp"></div>
+        <div class="desc" id="desc"></div>
+    </div>
+</div>
+
+<script>
+function checkWeather(){
+    let city = document.getElementById("city").value.trim();
+    
+    if(city === ""){
+        alert("Please enter city name");
+        return;
+    }
+
+    let temp = Math.floor(Math.random() * 15) + 20;
+    
+    let weatherList = ["Sunny ☀️","Cloudy ☁️","Rainy 🌧️","Stormy ⛈️","Snowy ❄️"];
+    let randomWeather = weatherList[Math.floor(Math.random() * weatherList.length)];
+
+    document.getElementById("cityName").innerText = city;
+    document.getElementById("temp").innerText = temp + "°C";
+    document.getElementById("desc").innerText = randomWeather;
+
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
